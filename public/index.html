@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Simple Task Manager</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>TaskFlow</h1>
+      </div>
+      <div id="user-bar" class="user-bar hidden">
+        <span id="ws-status" class="ws-badge" title="Real-time connection">Offline</span>
+        <span id="user-name" class="user-name"></span>
+        <button id="logout-btn" class="btn btn-ghost">Logout</button>
+      </div>
+    </header>
+
+    <!-- Auth View -->
+    <main id="auth-view" class="auth-container">
+      <div class="card auth-card">
+        <div class="auth-tabs">
+          <button id="tab-login" class="tab-btn active" type="button">Login</button>
+          <button id="tab-register" class="tab-btn" type="button">Register</button>
+        </div>
+
+        <form id="auth-form" class="form">
+          <div id="name-field" class="field hidden">
+            <label for="auth-name">Name</label>
+            <input id="auth-name" type="text" placeholder="Jane Doe" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="auth-email">Email</label>
+            <input id="auth-email" type="email" placeholder="jane@example.com" required autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="auth-password">Password</label>
+            <input id="auth-password" type="password" placeholder="At least 6 characters" required autocomplete="current-password" />
+          </div>
+          <p id="auth-error" class="error-text hidden"></p>
+          <button id="auth-submit" type="submit" class="btn btn-primary btn-full">Login</button>
+        </form>
+      </div>
+    </main>
+
+    <!-- Dashboard View -->
+    <main id="dashboard-view" class="dashboard hidden">
+      <section class="card task-form-card">
+        <h2 id="form-heading">New Task</h2>
+        <form id="task-form" class="task-form">
+          <input type="hidden" id="task-id" />
+          <div class="field">
+            <label for="task-title">Title</label>
+            <input id="task-title" type="text" placeholder="What needs to be done?" required />
+          </div>
+          <div class="field">
+            <label for="task-desc">Description (optional)</label>
+            <textarea id="task-desc" rows="2" placeholder="Add details..."></textarea>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="task-status">Status</label>
+              <select id="task-status">
+                <option value="todo">To Do</option>
+                <option value="in_progress">In Progress</option>
+                <option value="done">Done</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="task-priority">Priority</label>
+              <select id="task-priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" id="save-task-btn" class="btn btn-primary">Add Task</button>
+            <button type="button" id="cancel-edit-btn" class="btn btn-ghost hidden">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="tasks-section">
+        <div class="tasks-header">
+          <h2>Your Tasks</h2>
+          <div class="filter-pills" role="group" aria-label="Filter tasks by status">
+            <button class="pill active" data-filter="all">All</button>
+            <button class="pill" data-filter="todo">To Do</button>
+            <button class="pill" data-filter="in_progress">In Progress</button>
+            <button class="pill" data-filter="done">Done</button>
+          </div>
+        </div>
+        <div id="task-list" class="task-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
